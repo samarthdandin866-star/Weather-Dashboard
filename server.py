@@ -95,7 +95,8 @@ def route(req):
             except ValueError:id_=None
             loc=next((x for x in locations if x['id']==id_),locations[0])
             options='<div class="location-list">'+''.join(f'<a href="/?{e(urlencode({"q":q,"place":x["id"]}))}" class="{"selected" if x["id"]==loc["id"] else ""}">{e(display_name(x))}</a>' for x in locations)+'</div>'
-            body=options+weather_cards(loc,load_weather(loc))
+            refresh=f'<div class="actions section"><a class="btn secondary small" href="/?{e(urlencode({"q":q,"place":loc["id"]}))}">Refresh weather</a></div>'
+            body=options+refresh+weather_cards(loc,load_weather(loc))
         else:
             cities=['Dharwad, India','Hubballi, India','Bengaluru, India','Mumbai, India','London, UK']
             body='<div class="hero"><h2>Check weather for any city.</h2><p>Search a city or postal code to see model-based current conditions, wind, humidity and a five-day forecast. No API key needed for this academic demo.</p><div class="quicklinks">'+''.join(f'<a href="/?{e(urlencode({"q":v}))}">{e(v)}</a>' for v in cities)+'</div></div>'+card('No internet?','<p class="muted">Use the clearly labelled offline example to demonstrate the dashboard without live data.</p><a class="btn secondary" href="/?demo=1">Open offline demo</a>')
