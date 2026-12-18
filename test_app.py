@@ -51,4 +51,15 @@ class WeatherTests(HttpTest):
         self.assertIn('Enter a city name',self.get('/?q=x'))
         self.assertEqual(server.condition(95)[0],'Thunderstorm')
         self.assertEqual(server.metric(None),'—')
+    def test_browser_origin_policy(self):
+        # Browsers send their origin for normal same-origin navigation form POSTs
+        # with Referrer-Policy: same-origin; the old no-referrer header sent null.
+        with self.client.open(self.url+'/') as response:
+            self.assertEqual(response.headers.get('Referrer-Policy'),'same-origin')
+        body=urlencode({}).encode()
+        for origin,site in [('null','same-origin'),('https://example.invalid','cross-site'),(self.url,'same-site')]:
+            request=urllib.request.Request(self.url+'/unused',data=body,headers={'Content-Type':'application/x-www-form-urlencoded','Origin':origin,'Sec-Fetch-Site':site})
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                self.client.open(request)
+            self.assertEqual(error.exception.code,403)
 if __name__=='__main__':unittest.main()
