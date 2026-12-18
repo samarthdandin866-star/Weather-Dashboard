@@ -32,7 +32,7 @@ API documentation and attribution:
 6. If internet is unavailable, click Offline demo. Explain that its fictional data is for demonstrating the interface, not an actual forecast.
 
 ## Tests
-Run `python -m unittest test_app -v`. Five tests cover the home page, demo data, mocked geocoding and forecast API responses, unmatched cities, failure handling, validation and weather codes. Actual live provider networking was not verified from the restricted development environment; test a live query on your laptop before the mock exam.
+Run `python -m unittest test_app -v`. Six tests cover the home page, demo data, mocked geocoding and forecast API responses, unmatched cities, failure handling, validation and weather codes. Actual live provider networking was not verified from the restricted development environment; test a live query on your laptop before the mock exam.
 
 ## Limitations
 Weather estimates are model-based and may change. This is not a weather-warning system. It does not store search history or offer real-time alerts.
