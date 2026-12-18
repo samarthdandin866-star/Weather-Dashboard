@@ -56,6 +56,10 @@ class WeatherTests(HttpTest):
         # with Referrer-Policy: same-origin; the old no-referrer header sent null.
         with self.client.open(self.url+'/') as response:
             self.assertEqual(response.headers.get('Referrer-Policy'),'same-origin')
+            self.assertIn('portfolio_session_'+str(self.httpd.server_port)+'=',response.headers.get('Set-Cookie',''))
+        for asset,ctype in [('/static/style.css','text/css'),('/static/app.js','application/javascript')]:
+            with self.client.open(self.url+asset) as response:
+                self.assertEqual(response.headers.get_content_type(),ctype)
         body=urlencode({}).encode()
         for origin,site in [('null','same-origin'),('https://example.invalid','cross-site'),(self.url,'same-site')]:
             request=urllib.request.Request(self.url+'/unused',data=body,headers={'Content-Type':'application/x-www-form-urlencoded','Origin':origin,'Sec-Fetch-Site':site})
